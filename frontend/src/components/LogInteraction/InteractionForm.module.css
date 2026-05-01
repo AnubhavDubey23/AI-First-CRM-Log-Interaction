@@ -1,0 +1,191 @@
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-slow);
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+
+/* ── header ── */
+.cardHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 22px;
+  background: linear-gradient(135deg, rgba(37,99,235,0.04) 0%, rgba(99,102,241,0.04) 100%);
+  border-bottom: 1px solid rgba(37,99,235,0.08);
+}
+.cardHeaderLeft { display: flex; align-items: center; gap: 12px; }
+.cardIcon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; box-shadow: var(--shadow-xs);
+}
+.cardTitle { font-size: 14px; font-weight: 700; color: var(--gray-800); }
+.cardSub   { font-size: 11px; color: var(--gray-500); margin-top: 1px; }
+
+.aiBadge {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.6px;
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.aiPulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ── empty state ── */
+.emptyState {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 32px; text-align: center; gap: 14px;
+}
+.emptyOrb {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: 0 8px 24px var(--primary-glow);
+}
+.emptyOrbInner { font-size: 36px; }
+.emptyTitle { font-size: 15px; font-weight: 700; color: var(--gray-700); }
+.emptyHint {
+  font-size: 13px; color: var(--gray-500); line-height: 1.65;
+  max-width: 380px;
+}
+.emptyHint em { color: var(--primary); font-style: italic; }
+.emptyArrow {
+  font-size: 22px; color: var(--primary);
+  animation: slideInRight 0.6s ease infinite alternate;
+}
+
+/* ── sections ── */
+.section {
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+.sectionHeader {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 22px 0;
+}
+.sectionIcon { font-size: 14px; }
+.sectionTitle {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.7px;
+  color: var(--gray-400);
+}
+.sectionBody {
+  padding: 10px 22px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ── row ── */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── field ── */
+.field {
+  display: flex; flex-direction: column; gap: 5px;
+  animation: fadeIn 0.4s ease both;
+  animation-delay: var(--delay, 0ms);
+}
+.fieldLabel {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  color: var(--gray-500);
+}
+.fieldValue {
+  font-size: 13px; color: var(--gray-800);
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  min-height: 36px; line-height: 1.45;
+  border-left: 3px solid transparent;
+  transition: all var(--transition);
+}
+.fieldValue.highlight {
+  border-left-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--gray-900); font-weight: 600;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.06);
+}
+.fieldValue.multiline { min-height: 58px; white-space: pre-wrap; }
+
+.emptyText { font-size: 12px; color: var(--gray-400); font-style: italic; padding: 4px 0; }
+
+/* ── tags ── */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 11px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+  color: var(--primary); border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid #bfdbfe;
+  animation: scaleIn 0.25s ease both;
+  transition: transform var(--transition);
+}
+.tag:hover { transform: scale(1.05); }
+
+/* ── followups ── */
+.followupsWrap { padding: 16px 22px 0; }
+
+/* ── actions ── */
+.actions {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding: 16px 22px;
+  background: linear-gradient(to right, transparent, rgba(37,99,235,0.02));
+}
+
+.btnPrimary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff; border: none; border-radius: var(--radius);
+  font-size: 13px; font-weight: 600;
+  box-shadow: 0 4px 12px var(--primary-glow);
+  transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.btnPrimary::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background var(--transition);
+}
+.btnPrimary:hover:not(:disabled)::after { background: rgba(255,255,255,0.1); }
+.btnPrimary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px var(--primary-glow); }
+.btnPrimary:active:not(:disabled) { transform: translateY(0); }
+.btnPrimary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btnSecondary {
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.8);
+  color: var(--gray-600);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-size: 13px; font-weight: 500;
+  backdrop-filter: blur(4px);
+  transition: all var(--transition);
+}
+.btnSecondary:hover { background: #fff; border-color: var(--gray-300); color: var(--danger); }
+
+/* ── spinner ── */
+.spinner {
+  width: 13px; height: 13px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; } }

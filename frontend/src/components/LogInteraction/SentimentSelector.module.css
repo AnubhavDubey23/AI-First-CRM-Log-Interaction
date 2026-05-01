@@ -1,0 +1,35 @@
+.group {
+  display: flex;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-600);
+  transition: all var(--transition);
+  user-select: none;
+}
+
+.option:hover {
+  border-color: var(--gray-400);
+  background: var(--gray-50);
+}
+
+.active {
+  border-color: var(--accent, var(--primary));
+  color: var(--accent, var(--primary));
+  background: color-mix(in srgb, var(--accent, var(--primary)) 10%, white);
+}
+
+.radio { display: none; }
+
+.icon { font-size: 15px; }
+.label { font-size: 13px; }
